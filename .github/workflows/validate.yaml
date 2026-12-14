@@ -1,0 +1,33 @@
+# Checks run by GitHub on every push and pull request.
+# - hacs: the Marketplace (HACS) validation for a Dashboard (plugin) repository.
+# - check: syntax check and unit tests (scripts/check.sh), with Node only.
+name: Validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hacs:
+    name: Marketplace (HACS) validation
+    # HACS can only check public repositories, so skip it while this one is private.
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: plugin
+
+  check:
+    name: Syntax check and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: sh scripts/check.sh
