@@ -111,8 +111,7 @@ Found a problem or have an idea?
 Issues are public, so please don't post anything about your health, and check
 screenshots for names before you share them.
 
-Bug reports and ideas are the best way to help. Please don't send code (pull
-requests) for now.
+Bug reports and ideas are the best way to help.
 
 This is an early release, so some things may still change between versions.
 [CHANGELOG.md](CHANGELOG.md) lists what's new.
